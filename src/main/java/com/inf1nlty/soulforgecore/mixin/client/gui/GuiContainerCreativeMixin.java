@@ -65,7 +65,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Route typing behavior through per-tab search support for extended creative tabs.
      */
     @Overwrite
-    protected void keyTyped(char par1, int par2) {
+    public void keyTyped(char par1, int par2) {
         if (!sfc$asExtTab(SFCCreativeTabs.newCreativeTabArray.get(selectedTabIndex)).hasSearchBar()) {
             if (GameSettings.isKeyDown(this.mc.gameSettings.keyBindChat)) {
                 this.setCurrentCreativeTab(CreativeTabs.tabAllSearch);
@@ -93,7 +93,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Rebuild search results using custom tab list and filtering behavior.
      */
     @Overwrite
-    private void updateCreativeSearch() {
+    public void updateCreativeSearch() {
         ContainerCreative var1 = (ContainerCreative)this.inventorySlots;
         var1.itemList.clear();
         CreativeTabs tab = SFCCreativeTabs.newCreativeTabArray.get(selectedTabIndex);
@@ -159,7 +159,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Read tab titles from extended tab registry instead of the vanilla fixed array.
      */
     @Overwrite
-    protected void drawGuiContainerForegroundLayer(int par1, int par2) {
+    public void drawGuiContainerForegroundLayer(int par1, int par2) {
         CreativeTabs var3 = SFCCreativeTabs.newCreativeTabArray.get(selectedTabIndex);
         if (var3 != null && var3.drawInForegroundOfTab()) {
             this.fontRenderer.drawString(I18n.getString(var3.getTranslatedTabLabel()), 8, 6, 4210752);
@@ -172,7 +172,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Handle tab click detection against the extended paged tab collection.
      */
     @Overwrite
-    protected void mouseClicked(int par1, int par2, int par3) {
+    public void mouseClicked(int par1, int par2, int par3) {
         if (par3 == 0) {
             int var4 = par1 - this.guiLeft;
             int var5 = par2 - this.guiTop;
@@ -192,7 +192,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Apply tab switching logic to the extended paged tab collection on mouse release.
      */
     @Overwrite
-    protected void mouseMovedOrUp(int par1, int par2, int par3) {
+    public void mouseMovedOrUp(int par1, int par2, int par3) {
         if (par3 == 0) {
             int var4 = par1 - this.guiLeft;
             int var5 = par2 - this.guiTop;
@@ -213,7 +213,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Keep scrollbar visibility in sync with extended tab inventory pages.
      */
     @Overwrite
-    private boolean needsScrollBars() {
+    public boolean needsScrollBars() {
         if (SFCCreativeTabs.newCreativeTabArray.get(selectedTabIndex) == null)
             return false;
         return selectedTabIndex != CreativeTabs.tabInventory.getTabIndex() && SFCCreativeTabs.newCreativeTabArray.get(selectedTabIndex).shouldHidePlayerInventory()
@@ -225,7 +225,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Replace vanilla tab switching to support extended tabs, search visibility, and inventory slot remap.
      */
     @Overwrite
-    private void setCurrentCreativeTab(CreativeTabs par1CreativeTabs) {
+    public void setCurrentCreativeTab(CreativeTabs par1CreativeTabs) {
         int var2 = selectedTabIndex;
         selectedTabIndex = par1CreativeTabs.getTabIndex();
         ContainerCreative var3 = (ContainerCreative)this.inventorySlots;
@@ -374,7 +374,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Rebuild tooltip tab-source lookup for extended tabs and BTW-compatible enchantment data.
      */
     @Overwrite
-    protected void drawItemStackTooltip(ItemStack par1ItemStack, int par2, int par3) {
+    public void drawItemStackTooltip(ItemStack par1ItemStack, int par2, int par3) {
         if (selectedTabIndex == CreativeTabs.tabAllSearch.getTabIndex()) {
             List var4 = par1ItemStack.getTooltip(this.mc.thePlayer, this.mc.gameSettings.advancedItemTooltips);
             CreativeTabs var5 = par1ItemStack.getItem().getCreativeTab();
@@ -417,7 +417,7 @@ public class GuiContainerCreativeMixin extends InventoryEffectRenderer {
      * @reason Draw tab backgrounds from paged extended tabs while preserving vanilla inventory rendering.
      */
     @Overwrite
-    protected void drawGuiContainerBackgroundLayer(float par1, int par2, int par3) {
+    public void drawGuiContainerBackgroundLayer(float par1, int par2, int par3) {
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         RenderHelper.enableGUIStandardItemLighting();
 

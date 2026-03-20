@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.inf1nlty.soulforgecore.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "creativetab.CreativeTabsMixin"
+  ],
+  "client": [
+    "client.gui.GuiContainerCreativeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

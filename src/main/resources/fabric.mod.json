@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "soulforgecore",
+  "version": "${version}",
+  "name": "SoulForgeCore",
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "1.6.4"
+  },
+  "description": "",
+  "authors": [
+    "Inf1nlty"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Inf1nlty/SoulForgeCore-BTW",
+    "sources": "https://github.com/Inf1nlty/SoulForgeCore-BTW"
+  },
+  "license": "MIT",
+  "icon": "assets/soulforgecore/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.inf1nlty.soulforgecore.SoulForgeCore"
+    ],
+    "btw:addon": [
+      "btw.community.soulforgecore.SoulForgeCoreAddon"
+    ]
+  },
+  "custom": {
+    "btw:addon_prefix": "SFC"
+  },
+  "mixins": [
+    "soulforgecore.mixins.json"
+  ],
+  "accessWidener": "soulforgecore.accesswidener"
+}
